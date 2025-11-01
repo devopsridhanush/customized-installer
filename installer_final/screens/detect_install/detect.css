@@ -1,0 +1,363 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f3f6fb;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  /* border-bottom: 1px solid #ececec; */
+  height: 54px;
+  padding: 0 24px 0 24px;
+  position: relative;
+  /* -webkit-user-select: none; */
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.title-bar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background-color: #bdbdbd;
+}
+
+.left-title {
+  display: flex;
+  align-items: center;
+}
+
+.app-icon {
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #232336;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+.window-controls button {
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.17s;
+}
+.window-controls button:hover {
+  background: #ececec;
+}
+
+/* --- content layout --- */
+.content {
+  background: #fff;
+  height: calc(100vh - 54px);
+  display: flex;
+  flex-direction: row;
+  /* align-items: center; */
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding-left: 24px;
+  padding-top: 24px;
+  padding-right: 24px;
+}
+
+.left {
+  /* flex: 0 0 260px; */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.left img {
+  width: 180px;
+}
+
+.right {
+  flex: 1;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 440px;
+}
+
+h1 {
+  margin-top: 0;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 24px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #2B2B2B;
+  letter-spacing: 0.02em;
+}
+.subtitle {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  color: #2B2B2B;
+  margin: 0px;
+  padding: 0px;
+}
+.desc {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  color: #2B2B2B;
+  margin-bottom: 40px;
+  line-height: 1.55;
+  max-width: 500px;
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+  cursor: pointer;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  color: #2B2B2B;
+  position: relative;
+}
+
+.option-row input[type="radio"] {
+  display: none;
+}
+.custom-radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #18A0FB;
+  border-radius: 50%;
+  position: relative;
+  margin-right: 10px;
+  box-sizing: border-box;
+}
+.option-row input[type="radio"]:checked + .custom-radio::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  background-color: #18A0FB;
+  border-radius: 50%;
+}
+
+/* .option-row input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 50%;
+  width: 23px;
+  height: 23px;
+  border: 2.5px solid #18a0fb;
+  margin-right: 15px;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  transition: border 0.2s;
+}
+
+.option-row input[type="radio"]:checked {
+  border: 7px solid #18a0fb;
+  box-shadow: 0 0 0 1.5px #18a0fb;
+}
+
+.option-row input[type="radio"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #18a0fb55;
+} */
+
+.install-status {
+  margin: 72px 0 24px 0;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  color: #2B2B2B;
+}
+.button-row-left {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 12px;
+}
+.button-row {
+  display: flex;
+  margin-bottom: 24px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin-right: 24px;
+  justify-content: flex-end;
+  gap: 12px;
+}
+button {
+  padding: 10px 38px;
+  font-size: 1.13rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: background 0.16s, color 0.16s;
+}
+button.ghost {
+ background: #fff;
+  color: #212a43;
+  border: 1.5px solid #e2e6ed;
+  height: 32px;
+  font-size: 14px;
+  margin-top: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+}
+/* button.ghost:hover {
+  background: #e9edf5;
+  color: #162553;
+} */
+button.primary {
+  background: #162553;
+  color: #fff;
+  height: 32px;
+  font-size: 14px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+button.primary:hover {
+  background: #23336a;
+}
+
+.footer {
+  color: #b5b9be;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  position: absolute;
+  left: 40px;
+  bottom: 18px;
+  margin: 0;
+}
+
+.confirm-dialog {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(35,35,54,0.17);
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-dialog.show {
+  display: flex;
+}
+
+.dialog-box {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 36px rgba(44,53,82,0.19);
+  padding: 36px 44px;
+  min-width: 360px;
+  max-width: 92vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: popup 0.22s;
+}
+
+@keyframes popup {
+  from { transform: scale(0.93); opacity: 0.7; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.dialog-title {
+  font-size: 1.27rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #232336;
+}
+
+.dialog-message {
+  font-size: 1.07rem;
+  color: #3d4666;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+/* Make disabled Repair look light blue, not white */
+#repairBtn:disabled {
+  background: #e7efff;        /* light blue fill */
+  color: #5a6ca8;             /* muted blue text */
+  border: 1px solid #d3ddff;  /* subtle border */
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Prevent hover from darkening when disabled */
+#repairBtn:disabled:hover {
+  background: #e7efff;
+}
+
+/* (Optional) ensure no hover/press effects for any disabled button */
+.button-row button:disabled {
+  pointer-events: none;
+  opacity: 1; /* keep solid color, not faded */
+}
+
+button.danger {
+  background: #c62828;   /* red */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+  padding: 6px 16px;
+}
+
+button.danger:hover {
+  background: #b71c1c;   /* darker red on hover */
+}
+
+button.danger:disabled {
+  background: #e57373;   /* muted red */
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}

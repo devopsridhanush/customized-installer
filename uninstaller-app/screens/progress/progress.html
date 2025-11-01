@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Uninstalling | BEZ Excel-addin</title>
+  <link rel="stylesheet" href="progress.css" />
+</head>
+<body>
+  <div class="title-bar">
+    <div class="left-title">
+      <img src="Logo_Big.png" class="app-icon" />
+      <span class="app-title">BEZ Excel-addin Uninstall</span>
+    </div>
+    <div class="window-controls">
+      <button id="minBtn" style="padding-right: 40px;">-</button>
+      <button id="closeBtn" style="padding-left: 0;padding-right: 24px;position: absolute;right: 0;">×</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="center-wrap">
+      <!-- You can keep using installing.png or swap to an uninstalling illustration -->
+      <img src="installing.png" class="install-img" />
+      <div class="install-details">
+        <h1>Uninstalling</h1>
+        <p class="subtitle">Please wait while BEZ Excel-addin is being removed.</p>
+
+        <div class="install-status" id="installStatus">
+          <span id="installText">Starting…</span>
+          <img id="hourglassGif" class="hg hidden" src="hourglass_gif.gif" alt="Working…" />
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="progressBar">
+              <div class="progress-label" id="progressLabel">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="cancelBtn" class="ghost cancel-btn">Cancel</button>
+  </div>
+
+  <script src="progress.js"></script>
+</body>
+</html>

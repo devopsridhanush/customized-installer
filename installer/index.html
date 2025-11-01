@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BEZ Installer</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #logBox {
+      background-color: black;
+      color: white;
+      font-family: monospace;
+      height: 300px;
+      overflow-y: scroll;
+      overflow-x: auto; /* you can also use hidden */
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #444;
+      white-space: pre-wrap;       /* ✅ wraps long lines */
+      word-break: break-word;      /* ✅ breaks long URLs or paths */
+    }
+  </style>
+</head>
+<body>
+  <div class="installer">
+    <h1>BEZ Excel Add-in Installer</h1>
+    <p id="status">Click "Install" to begin setup.</p>
+    <button id="installBtn">Install</button>
+    <pre id="logBox"></pre>
+  </div>
+
+  <script>
+    const status = document.getElementById('status');
+    const logBox = document.getElementById('logBox');
+
+    window.electronAPI.onLog(line => {
+      logBox.textContent += line + '\n';
+      logBox.scrollTop = logBox.scrollHeight;
+    });
+
+    document.getElementById('installBtn').onclick = async () => {
+      status.textContent = "Installing... Please wait.";
+      const res = await window.electronAPI.startInstallation();
+      if (res.success) {
+        status.textContent = "✅ Installation complete!";
+      } else {
+        status.textContent = "❌ Failed: " + res.error;
+      }
+    };
+  </script>
+</body>
+</html>

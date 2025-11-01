@@ -1,0 +1,20 @@
+appId: com.bez.exceladdin.uninstaller
+productName: Uninstall BEZ Excel Add-in
+directories:
+  output: dist
+  buildResources: assets
+files:
+  - "main_uninstall.js"
+  - "preload_uninstall.js"
+  - "screens/**"
+  - "assets/**"
+asar: true
+asarUnpack:
+  - "assets/**/*"
+  - "screens/**/*"
+win:
+  target: portable
+  icon: Logo_Big.png
+  requestedExecutionLevel: requireAdministrator
+portable:
+  artifactName: "Uninstall-BEZ-Excel-Addin.exe"

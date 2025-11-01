@@ -1,0 +1,24 @@
+{
+  "name": "bez-custom-installer",
+  "version": "1.0.0",
+  "description": "Custom Electron-based installer for BEZ Excel Add-in",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . BEZ-Excel-Installer --platform=win32 --arch=x64 --overwrite --icon=assets/bez_icon.ico --out=dist --prune=true"
+  },
+  "author": "BEZ Excel-Addin",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^26.0.12",
+    "electron-packager": "^17.1.2"
+  },
+  "dependencies": {
+    "create-desktop-shortcuts": "^1.11.1",
+    "node-fetch": "^2.7.0",
+    "sudo-prompt": "^9.2.1",
+    "unzipper": "^0.10.14"
+  },
+  "keywords": []
+}

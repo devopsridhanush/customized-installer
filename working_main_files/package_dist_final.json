@@ -1,0 +1,62 @@
+{
+  "name": "bez-custom-installer",
+  "version": "1.0.0",
+  "description": "Custom Electron-based installer for BEZ Excel Add-in",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win --x64"
+  },
+  "author": "BEZ Excel-Addin",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "create-desktop-shortcuts": "^1.11.1",
+    "node-fetch": "^2.7.0",
+    "sudo-prompt": "^9.2.1",
+    "unzipper": "^0.10.14"
+  },
+  "build": {
+    "appId": "com.bez.exceladdin",
+    "productName": "BEZ Excel Installer",
+    "artifactName": "BEZ Excell Installer.exe",             
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/.cache",
+      "!dist",
+      "!logs",
+      "!**/package-lock.json"                          
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": "installer",
+        "to": "installer"
+      },
+      {
+        "from": "node_modules/create-desktop-shortcuts",
+        "to": "create-desktop-shortcuts"
+      }
+    ],
+    "asarUnpack": [
+      "assets/**",
+      "installer/**",
+      "node_modules/create-desktop-shortcuts/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/bez_icon.ico"
+    }
+  }
+}

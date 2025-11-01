@@ -1,0 +1,51 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+*.exe
+*.zip
+*.asar
+*.asar.unpacked/
+*.tmp
+*.temp
+
+# Logs
+logs/
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Editor/project files
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Electron-builder cache/unpacked
+.cache/
+**/*.unpacked/
+
+# User-generated files
+*.bak
+*.swp
+
+# Keep assets and installer_final, ignore only unwanted files inside
+!assets/
+!installer_final/
+
+# Ignore generated files in assets (if any)
+assets/*.exe
+assets/*.zip
+
+# Keep .gitkeep files
+!.gitkeep
+
+# Generated local zip or downloads
+fvsaddinv0.zip
+fvsaddinv0

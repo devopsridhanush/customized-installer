@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Install Options | BEZ Installer</title>
+  <link rel="stylesheet" href="detect.css" />
+</head>
+<!-- Confirmation Dialog -->
+<div id="confirmDialog" class="confirm-dialog">
+  <div class="dialog-box">
+    <div class="dialog-title">Cancel Installation?</div>
+    <div class="dialog-message">Are you sure you want to cancel the installation and close the setup?</div>
+    <div class="dialog-buttons">
+      <button id="noCancelBtn" class="ghost">No</button>
+      <button id="yesCancelBtn" class="primary">Yes, Close</button>
+    </div>
+  </div>
+</div>
+<body>
+  <div class="title-bar">
+    <div class="left-title">
+      <img src="Logo_Big.png" class="app-icon" />
+      <span class="app-title">BEZ Excel-addin Setup</span>
+    </div>
+    <div class="window-controls">
+      <button id="minBtn" style="padding-right: 40px;">-</button>
+      <button id="closeBtn" style="padding-left: 0;padding-right: 24px;position: absolute;right: 0;">×</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="left">
+      <img src="install_options.png" alt="User Options" />
+    </div>
+    <div class="right">
+      <h1>Choose Install Options</h1>
+      <p class="subtitle">Who should this application be installed for?</p>
+      <p class="desc">Please select whether you wish this software available to all users or just yourself</p>
+      <form class="options-form">
+        <label class="option-row">
+          <input type="radio" name="userOption" value="all" checked />
+          <span class="custom-radio"></span>
+          Anyone who uses this computer (all users)
+        </label>
+        <label class="option-row">
+          <input type="radio" name="userOption" value="me" />
+          <span class="custom-radio"></span>
+          Only for me (current user)
+        </label>
+      </form>
+      <!-- <div class="install-status">
+        There is already a per - machine installation. (C:\Program Files\BEZ Excel-addin) Will reinstall/upgrade.
+      </div> -->
+      <div class="install-status" id="installStatus"></div>
+      <!-- Left: Cancel -->
+      <div class="button-row-left">
+        <button id="cancelBtn" class="ghost">Cancel</button>
+      </div>
+      <div class="button-row">
+        <!-- <button id="cancelBtn" class="ghost">Cancel</button> -->
+        <button id="backBtn"  class="primary">Back</button>
+        <button id="repairBtn" class="ghost hidden" disabled>Repair</button>
+        <!-- <button id="uninstallBtn" class="ghost" style="display:none">Uninstall</button> -->
+         <button id="uninstallBtn" class="danger">Uninstall</button>
+        <button id="nextBtn" class="primary">Next</button>
+      </div>
+      <!-- <div class="footer">
+        BEZ Excel - addin 1.0.0
+      </div> -->
+    </div>
+  </div>
+  <script src="detect.js"></script>
+</body>
+</html>

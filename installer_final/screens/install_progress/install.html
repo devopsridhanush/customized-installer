@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Installing | BEZ Installer</title>
+  <link rel="stylesheet" href="install.css" />
+</head>
+<body>
+  <div class="title-bar">
+    <div class="left-title">
+      <img src="Logo_Big.png" class="app-icon" />
+      <span class="app-title">BEZ Excel-addin Setup</span>
+    </div>
+    <div class="window-controls">
+      <button id="minBtn" style="padding-right: 40px;">-</button>
+      <button id="closeBtn" style="padding-left: 0;padding-right: 24px;position: absolute;right: 0;">×</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="center-wrap">
+      <img src="installing.png" class="install-img" />
+      <div class="install-details">
+        <h1>Installing</h1>
+        <p class="subtitle">Please wait while BEZ Excel-addin is being installed.</p>
+        <div class="install-status" id="installStatus">
+          <span id="installText">Starting…</span>
+          <img id="hourglassGif" class="hg hidden" src="hourglass_gif.gif" alt="Working…" />
+        </div>
+        <div class="progress-row">
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="progressBar">
+              <div class="progress-label" id="progressLabel">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="cancelBtn" class="ghost cancel-btn">Cancel</button>
+    <!-- <div class="footer">
+      BEZ Excel - addin 1.0.0
+    </div> -->
+  </div>
+  <!-- Error dialog (minimal) -->
+  <div id="installErrorDialog" class="modal">
+    <div class="modal-box">
+      <div class="modal-title">Installation failed</div>
+      <div id="installErrorMsg" class="modal-msg">Something went wrong.</div>
+      <div class="modal-actions">
+        <button id="installErrorClose" class="primary">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="install.js"></script>
+</body>
+</html>

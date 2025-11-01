@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Install Location | BEZ Installer</title>
+  <link rel="stylesheet" href="path.css" />
+</head>
+<!-- Confirmation Dialog -->
+<div id="confirmDialog" class="confirm-dialog">
+  <div class="dialog-box">
+    <div class="dialog-title">Cancel Installation?</div>
+    <div class="dialog-message">Are you sure you want to cancel the installation and close the setup?</div>
+    <div class="dialog-buttons">
+      <button id="noCancelBtn" class="ghost">No</button>
+      <button id="yesCancelBtn" class="primary">Yes, Close</button>
+    </div>
+  </div>
+</div>
+<body>
+  <div class="title-bar">
+    <div class="left-title">
+      <img src="Logo_Big.png" class="app-icon" />
+      <span class="app-title">BEZ Excel-addin Setup</span>
+    </div>
+    <div class="window-controls">
+      <button id="minBtn" style="padding-right: 40px;">-</button>
+      <button id="closeBtn" style="padding-left: 0;padding-right: 24px;position: absolute;right: 0;">×</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="left">
+      <img src="install_location.png" alt="Choose Folder" />
+    </div>
+    <div class="right">
+      <h1>Choose Install Location</h1>
+      <p class="subtitle">Choose the folder in which to install BEZ Excel add-in</p>
+      <p class="desc">
+        Setup will install BEZ Excel add-in in the following folder. To install in a different folder, click Browse and select another folder. Click Install to start the installation.
+      </p>
+      <label class="dest-label">Destination Folder</label>
+      <div class="path-row">
+        <input id="pathInput" class="dest-input" type="text" readonly value="C:\Program Files\BEZ Excel-addin" />
+        <button id="browseBtn" class="browse-btn">Browse</button>
+      </div>
+      <div class="path-underline"></div>
+      <div class="disk-info-row">
+        <span>Space required: <span id="spaceReq" class="blue">301.6 MB</span></span>
+        <span style="flex:1"></span>
+        <span>Space available: <span id="spaceAvail" class="green">9.9 GB</span></span>
+      </div>
+      <!-- Left: Cancel -->
+      <div class="button-row-left">
+        <button id="cancelBtn" class="ghost">Cancel</button>
+      </div>
+      <div class="button-row">
+        <!-- <button id="cancelBtn" class="ghost">Cancel</button> -->
+        <button id="backBtn"  class="primary">Back</button>
+        <button id="installBtn" class="primary">Install</button>
+      </div>
+    </div>
+    <!-- <div class="footer">
+      BEZ Excel - addin 1.0.0
+    </div> -->
+  </div>
+  <script src="path.js"></script>
+</body>
+</html>
